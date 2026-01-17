@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Kmicro Dashboard</title>
+</head>
+<body>
+
+
+<header class="header">
+    <h2>Kmicro Company</h2>
+    <div class="header-right">
+         <% if (currUser) { %>
+            <span>Hello, <%= currUser.username %></span>
+            <a href="/logout">Logout</a>
+        <% } else { %>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        <% } %>
+    </div>
+</header>

@@ -1,0 +1,206 @@
+<style>
+
+/* Page Card */
+.page {
+    max-width: 900px;
+    margin: auto;
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Heading */
+h2 {
+    margin: 0;
+    color: #0f766e;
+    font-size: 26px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #6b7280;
+    margin-bottom: 25px;
+}
+
+.tabs {
+    display: flex;
+    gap: 25px;
+    border-bottom: 2px solid #e5e7eb;
+    margin-bottom: 25px;
+}
+
+.tab {
+    margin: 0;
+    padding: 0;
+}
+
+.tabs a {
+    display: inline-block;   /* 🔥 shift fix */
+    padding: 10px 0;
+    margin: 0;
+    font-size: 14px;
+    color: #374151;
+    text-decoration: none;
+    position: relative;
+    outline: none;
+    border: none;
+}
+
+.tabs a:hover {
+    color: #0f766e;
+}
+
+.tabs a:focus,
+.tabs a:active {
+    outline: none;
+    box-shadow: none;
+}
+
+.tab.active a {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.tab.active a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 3px;
+    background: #0f766e;
+    border-radius: 2px;
+}
+
+
+/* Info Box */
+.info-box {
+    background: #ecfeff;
+    padding: 15px;
+    border-left: 4px solid #0f766e;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 25px;
+    color: #374151;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #374151;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #d1d5db;
+    font-size: 14px;
+    transition: 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15,118,110,0.15);
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+/* Button */
+.btn {
+    margin-top: 25px;
+    background: linear-gradient(135deg, #0f766e, #14b8a6);
+    color: white;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.25s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(15,118,110,0.35);
+}
+</style>
+
+<div class="page">
+
+    <h2>Entity Data Onboarding</h2>
+    <div class="subtitle">Set up your entity</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+        <div class="tab active"><a href="#">Entity Onboarding</a></div>
+        <div class="tab"><a href="/show1">Test Menu 1</a></div>
+        <div class="tab"><a href="/show2">Test Menu 2</a></div>
+    </div>
+
+    <div class="info-box">
+        Please provide accurate entity details for reporting and compliance.
+    </div>
+
+    <!-- Form -->
+    <form action="/user/entity" method="POST">
+
+        <div class="form-group">
+            <label>Entity Name</label>
+            <input type="text" name="entityName" required>
+        </div>
+
+        <div class="form-group">
+            <label>Industry</label>
+            <select name="industry" id="industry" onchange="addIndustry()">
+                <option value="">-- Select Industry --</option>
+                <option value="Manufacturing">Manufacturing</option>
+                <option value="Energy">Energy</option>
+                <option value="Agriculture">Agriculture</option>
+                <option value="IT">IT</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Industry Reviews</label>
+            <textarea name="description" id="description"
+                placeholder="Reviews about Industry">
+            </textarea>
+        </div>
+
+
+        <div class="form-group">
+            <label>Description</label>
+            <textarea name="description"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+
+</div>
+
+
+<script>
+function addIndustry() {
+    let industry = document.getElementById("industry").value;
+    let textarea = document.getElementById("description");
+
+    if (industry !== "" && !textarea.value.includes(industry)) {
+        textarea.value += industry + " ";
+    }
+}
+</script>

@@ -1,0 +1,168 @@
+<div class="dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div>
+      <h2>User Dashboard</h2>
+      <p>Welcome back 👋</p>
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="cards">
+    <div class="card">
+      <h4>Total Numbers</h4>
+      <p>120</p>
+      <span>Your records</span>
+    </div>
+
+    <div class="card">
+      <h4>Total Entities</h4>
+      <p>35</p>
+      <span>Available entities</span>
+    </div>
+
+    <div class="card">
+      <h4>Active Sessions</h4>
+      <p>8</p>
+      <span>Currently active</span>
+    </div>
+
+    <div class="card">
+      <h4>New Updates</h4>
+      <p>3</p>
+      <span>Today</span>
+    </div>
+  </div>
+
+  <!-- User Analytics -->
+  <div class="section">
+    <h3>Your Activity</h3>
+    <div class="charts">
+      <div class="chart-box">
+        <h4>Weekly Activity</h4>
+        <canvas id="userActivityChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="section">
+    <h3>Recent Activity</h3>
+    <ul class="activity">
+      <li>📄 You added a new record</li>
+      <li>✏️ You updated an entity</li>
+      <li>👀 You viewed entity details</li>
+      <li>🔐 You logged in</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  new Chart(document.getElementById("userActivityChart"), {
+    type: "bar",
+    data: {
+      labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      datasets: [
+        {
+          label: "Activities",
+          data: [2, 3, 4, 3, 5, 2, 1],
+          borderWidth: 1,
+        },
+      ],
+    },
+  });
+</script>
+
+<style>
+  .dashboard {
+    padding: 20px 30px;
+  }
+
+  /* Header */
+  .dashboard-header {
+    margin-bottom: 25px;
+  }
+
+  .dashboard-header h2 {
+    margin: 0;
+  }
+
+  .dashboard-header p {
+    color: #64748b;
+  }
+
+  /* Cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+  }
+
+  .card {
+    background: #ffffff;
+    padding: 18px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .card h4 {
+    font-size: 14px;
+    color: #475569;
+    margin: 0;
+  }
+
+  .card p {
+    font-size: 26px;
+    font-weight: bold;
+    margin: 10px 0 4px;
+    color: #0f172a;
+  }
+
+  .card span {
+    font-size: 12px;
+    color: #64748b;
+  }
+
+  /* Sections */
+  .section {
+    margin-top: 35px;
+  }
+
+  .section h3 {
+    margin-bottom: 15px;
+  }
+
+  /* Charts */
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  .chart-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Activity */
+  .activity {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    list-style: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  }
+
+  .activity li {
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .activity li:last-child {
+    border-bottom: none;
+  }
+</style>

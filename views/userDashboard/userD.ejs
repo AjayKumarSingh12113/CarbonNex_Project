@@ -1,0 +1,137 @@
+<%- include('../layouts/header') %>
+
+
+
+<div class="container">
+
+    
+    <aside class="sidebar">
+        <ul class="menu">
+            <li class="active"><a href="/user/dashboard">User Dashboard</a></li>
+            <li><a href="/entity">Entity Data Onboarding</a></li>
+            <li><a href="/calculator">Calculator</a></li>
+            <li><a href="/users">User Management</a></li>
+            <li><a href="/settings">Settings</a></li>   
+        </ul>
+    </aside>
+
+    
+    <main class="content">
+         
+
+        <% if (page === "userdashboard") { %>
+            <%- include("./userdashboard") %>
+        <% } %>
+
+        <% if (page === "entity") { %>
+            <%- include("../entitydataonboarding/mainPage") %>
+        <% } %>
+
+        <% if (page === "calculator") { %>
+                <%- include("../calculator") %>
+        <% } %>
+    </main>
+
+</div>
+
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+
+.header {
+    height: 60px;
+    width: 100%;
+    background-color: #ffffff;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.logout {
+    padding: 6px 12px;
+    border: none;
+    background-color: #0f766e;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+
+.container {
+    display: flex;
+    height: calc(100vh - 60px); 
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 240px;
+    background-color: #0f766e;
+    color: white;
+    padding: 20px;
+}
+
+/* MENU */
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    margin-bottom: 10px;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: white;
+    display: block;
+    padding: 12px;
+    border-radius: 6px;
+}
+
+.menu li a:hover,
+.menu li.active a {
+    background-color: #115e59;
+}
+
+/* CONTENT */
+.content {
+    flex: 1;
+    padding: 30px;
+    position: relative;
+
+    background-image: url("/images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+/* OVERLAY */
+.content::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.85);
+    z-index: 0;
+}
+
+.content > * {
+    position: relative;
+    z-index: 1;
+}
+</style>
+
+</body>
+</html>

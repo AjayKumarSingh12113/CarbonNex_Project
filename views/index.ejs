@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kmicro Dashboard</title>
+  </head>
+  <body>
+    <header class="header">
+      <h2>Kmicro Company</h2>
+      <div class="header-right"></div>
+    </header>
+
+    <div class="container">
+      <aside class="sidebar">
+        <ul class="menu">
+          <li class="active"><a href="/dashboard">Dashboard</a></li>
+          <li><a href="/login">Login(Admin/User)</a></li>
+          <li><a href="/register">Register</a></li>
+        </ul>
+      </aside>
+
+      <main class="content">
+        <div class="company-dashboard">
+          <div class="company-header">
+            <h1>Welcome to Globerra</h1>
+            <p class="subtitle">Company Dashboard Overview</p>
+          </div>
+
+          <div class="company-cards">
+            <div class="company-card">
+              <h3>Company Name</h3>
+              <p>Globerra</p>
+            </div>
+
+            <div class="company-card">
+              <h3>Industry</h3>
+              <p>LLM evaluation , data lebelling and annotion</p>
+            </div>
+
+            <div class="company-card">
+              <h3>Status</h3>
+              <p>Active</p>
+            </div>
+
+            <div class="company-card">
+              <h3>Founded</h3>
+              <p>2022</p>
+            </div>
+          </div>
+
+          <div class="company-about">
+            <h2>About Globerra</h2>
+            <p>
+              Globerra is focused on building sustainable and eco-friendly
+              solutions. This dashboard provides insights into company activity,
+              entities, and performance.
+            </p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      .header {
+        height: 60px;
+        width: 100%;
+        background-color: #ffffff;
+        padding: 0 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      /* HEADER RIGHT */
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .logout {
+        padding: 6px 12px;
+        border: none;
+        background-color: #0f766e;
+        color: white;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+
+      .container {
+        display: flex;
+        height: calc(100vh - 60px);
+      }
+
+      /* SIDEBAR */
+      .sidebar {
+        width: 240px;
+        background-color: #0f766e;
+        color: white;
+        padding: 20px;
+      }
+
+      /* MENU */
+      .menu {
+        list-style: none;
+      }
+
+      .menu li {
+        margin-bottom: 10px;
+      }
+
+      .menu li a {
+        text-decoration: none;
+        color: white;
+        display: block;
+        padding: 12px;
+        border-radius: 6px;
+      }
+
+      .menu li a:hover,
+      .menu li.active a {
+        background-color: #115e59;
+      }
+
+      /* CONTENT */
+      .content {
+        flex: 1;
+        padding: 30px;
+        position: relative;
+
+        background-image: url("/images/bg.jpg");
+        background-size: cover;
+        background-position: center;
+      }
+
+      /* OVERLAY */
+      .content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(255, 255, 255, 0.85);
+        z-index: 0;
+      }
+
+      .content > * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .company-dashboard {
+        padding: 20px;
+      }
+
+      /* Header */
+      .company-header h1 {
+        margin: 0;
+        font-size: 28px;
+        color: #0f172a;
+      }
+
+      .company-header .subtitle {
+        margin-top: 6px;
+        color: #64748b;
+      }
+
+      /* Cards */
+      .company-cards {
+        margin-top: 25px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 18px;
+      }
+
+      .company-card {
+        background: #ffffff;
+        padding: 18px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      }
+
+      .company-card h3 {
+        margin: 0;
+        font-size: 14px;
+        color: #475569;
+      }
+
+      .company-card p {
+        margin-top: 8px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #0f172a;
+      }
+
+      /* About Section */
+      .company-about {
+        margin-top: 35px;
+        background: #f1f5f9;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .company-about h2 {
+        margin-top: 0;
+        font-size: 20px;
+      }
+
+      .company-about p {
+        color: #334155;
+        line-height: 1.6;
+      }
+    </style>
+  </body>
+</html>

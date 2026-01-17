@@ -1,0 +1,38 @@
+
+  <form action="/user/entity" method="POST">
+    
+    <label>Entity Name</label><br>
+    <input type="text" name="entityName" required /><br><br>
+
+    <label>Industry</label><br>
+    <select id="industry" onchange="addIndustry()">
+      <option value="">-- Select Industry --</option>
+      <option value="Manufacturing">Manufacturing</option>
+      <option value="Energy">Energy</option>
+      <option value="Agriculture">Agriculture</option>
+      <option value="IT">IT</option>
+    </select>
+
+    <br><br>
+
+    <textarea id="desc" rows="5" cols="40"
+      placeholder="Select karte hi value yahan aa jayegi...">
+    </textarea>
+
+    <label>Description</label><br>
+    <textarea name="description"></textarea><br><br>
+
+    <button type="submit">Submit</button>
+  </form>
+
+
+<script>
+function addIndustry() {
+  let industry = document.getElementById("industry").value;
+  let textarea = document.getElementById("desc");
+
+  if (industry !== "") {
+    textarea.value += industry + "\n";
+  }
+}
+</script>
